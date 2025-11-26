@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jura With Love - Professionelles Repetitorium &amp; Coaching</title>
+    <style>
+        :root {
+            --color-primary: #d9b8b8;
+            --color-primary-light: #e6c7c7;
+            --color-accent: #d9b8b8;
+            --color-text: #5a4a42;
+            --color-text-light: #8b7968;
+            --color-bg: #fdfbf9;
+            --color-bg-light: #f5ede5;
+            --color-bg-accent: #fce9dc;
+            --color-border: #e8d9ce;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.7;
+            color: var(--color-text);
+            background-color: var(--color-bg);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #faf1ed 0%, #f5ede5 100%);
+            color: #5a4a42;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(212, 165, 165, 0.15);
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: -0.5px;
+            color: #d4a5a5;
+        }
+
+        .header .tagline {
+            font-size: 1.3rem;
+            font-weight: 300;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+            color: #8b7968;
+        }
+
+        .nav {
+            background: var(--color-bg);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .nav a {
+            color: var(--color-text);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .nav a:hover {
+            background: var(--color-bg-light);
+            color: var(--color-primary);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section {
+            margin-bottom: 5rem;
+        }
+
+        .section h2 {
+            font-size: 2.5rem;
+            color: var(--color-primary);
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--color-accent);
+            border-radius: 2px;
+        }
+
+        .intro-box {
+            background: var(--color-bg-accent);
+            border-left: 5px solid var(--color-accent);
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .card {
+            background: var(--color-bg);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h3 {
+            color: var(--color-primary);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-icon {
+            font-size: 2rem;
+        }
+
+        .card p {
+            color: var(--color-text-light);
+            line-height: 1.7;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .feature-list li {
+            padding: 1rem 1rem 1rem 3rem;
+            margin-bottom: 1rem;
+            background: var(--color-bg-light);
+            border-radius: 8px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .feature-list li:hover {
+            background: var(--color-bg-accent);
+            transform: translateX(5px);
+        }
+
+        .feature-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 1rem;
+            color: var(--color-accent);
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        .podcast-section {
+            background: linear-gradient(135deg, var(--color-bg-light) 0%, var(--color-bg-accent) 100%);
+            padding: 3rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .podcast-section h3 {
+            color: var(--color-primary);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .podcast-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .podcast-btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--color-primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(26, 95, 122, 0.3);
+        }
+
+        .podcast-btn:hover {
+            background: var(--color-primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(26, 95, 122, 0.4);
+        }
+
+        .pricing-box {
+            background: var(--color-primary);
+            color: white;
+            padding: 3rem;
+            border-radius: 12px;
+            text-align: center;
+            margin: 3rem 0;
+        }
+
+        .pricing-box h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-box .price {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--color-accent);
+            margin: 1rem 0;
+        }
+
+        .contact-section {
+            background: var(--color-bg-light);
+            padding: 3rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .contact-methods {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.1rem;
+            color: var(--color-text);
+        }
+
+        .footer {
+            background: var(--color-primary);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        .highlight {
+            color: var(--color-accent);
+            font-weight: 600;
+        }
+
+        .qualification-box {
+            background: white;
+            border: 2px solid var(--color-primary);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .qualification-box h3 {
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .header .tagline {
+                font-size: 1.1rem;
+            }
+
+            .section h2 {
+                font-size: 2rem;
+            }
+
+            .nav {
+                gap: 1rem;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div style="text-align: center; margin-bottom: 2rem;">
+            <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/9618568f-94dd-46eb-afd7-9beee5430ba7" alt="Jura With Love Logo" style="max-width: 350px; width: 100%; height: auto; margin: 0 auto; display: block;">
+        </div>
+        <h1>Jura With Love</h1>
+        <p class="tagline">Professionelles Repetitorium &amp; Coaching für Ihr Jurastudium</p>
+        <p style="margin-top: 1rem; font-size: 1.1rem; opacity: 0.9;">Wir sind der Ansicht, dass man das leben muss, was man liebt.<br>Und man kann es nur leben, wenn man es versteht.</p>
+    </header>
+
+    <nav class="nav">
+        <a href="#ueber">Über uns</a>
+        <a href="#angebot">Unser Angebot</a>
+        <a href="#methodik">Methodik</a>
+        <a href="#podcast">Podcast</a>
+        <a href="#preise">Preise</a>
+        <a href="#kontakt">Kontakt</a>
+    </nav>
+
+    <div class="container">
+        <section id="ueber" class="section">
+            <h2>Willkommen bei Jura With Love</h2>
+            <div class="intro-box">
+                <strong>JuraWithLove</strong> ist das neue Repetitorium, das einen <span class="highlight">progressiven und ganzheitlichen Ansatz</span> vertritt. Wir, ein Team von mehreren Juristinnen mit Prädikatsexamen, haben es gegründet, um Ihnen professionelles Coaching &amp; Nachhilfe für alle Rechtsgebiete im Jurastudium sowie in allen Jura-bezogenen Studiengängen anzubieten. Unser Repetitorium zeichnet sich durch individuelle Betreuung, fundierte Expertise und eine einzigartige Unterrichtsmethodik aus - geprägt durch unsere gemeinsamen Erfahrungen als erfolgreiche Juristinnen.
+            </div>
+
+            <div class="qualification-box">
+                <h3>Unser Team - Die Dozentinnen von Jura With Love</h3>
+                <p>Alle Mitglieder unseres Teams haben das Jurastudium mit <strong>Prädikat (zweistellig)</strong> abgeschlossen. Gemeinsam bringen wir umfangreiche Erfahrung ein, die folgende Bereiche umfasst:</p>
+                <ul class="feature-list">
+                    <li>Professionelles Coaching unter Berücksichtigung von Mindset-Aspekten</li>
+                    <li>Langjährige Erfahrung in privater Nachhilfe und Lehrveranstaltungen</li>
+                    <li>Korrektur einer Vielzahl von Klausuren und Examensarbeiten</li>
+                    <li>Leitung diverser Arbeitsgemeinschaften und Seminare</li>
+                    <li>Fundiertes Wissen in allen Rechtsgebieten mit besonderer Expertise im Vermitteln komplexer Sachverhalte</li>
+                    <li>Synergien aus unterschiedlichen Spezialisierungen und Erfahrungen</li>
+                </ul>
+                <p style="font-style: italic; color: var(--color-text-light); margin-top: 1rem;">
+                    &quot;Wissen zu haben ist das eine - Wissen vermitteln zu können, können meines Erachtens nur wenige. Als Team verfügen wir über beides.&quot;
+                </p>
+            </div>
+        </section>
+
+        <section id="angebot" class="section">
+            <h2>Unser Angebot</h2>
+            <div class="cards">
+                <div class="card">
+                    <h3><span class="card-icon">📝</span> Klausurbearbeitung</h3>
+                    <p>Intensive Besprechung Ihrer Klausuren mit detailliertem Feedback zur Verbesserung Ihrer Leistungen.</p>
+                </div>
+                <div class="card">
+                    <h3><span class="card-icon">⚖️</span> AG-Fälle &amp; Schwerpunkte</h3>
+                    <p>Gemeinsame Bearbeitung von AG-Fällen und Training gezielter Schwerpunktsetzung für die Klausur.</p>
+                </div>
+                <div class="card">
+                    <h3><span class="card-icon">📚</span> Thematische Vertiefung</h3>
+                    <p>Durchgang abstrakter Themen und Klärung offener Verständnisfragen aus allen Rechtsgebieten.</p>
+                </div>
+                <div class="card">
+                    <h3><span class="card-icon">✍️</span> Hausarbeiten &amp; Abschlussarbeiten</h3>
+                    <p>Umfassende Unterstützung bei der Erstellung wissenschaftlicher Arbeiten auf allen Niveaus.</p>
+                </div>
+                <div class="card">
+                    <h3><span class="card-icon">🎯</span> Individuelles Repetitorium</h3>
+                    <p>Auf die jeweilige Kandidatin abgestimmtes, individuelles Repetitorium für optimale Vorbereitung.</p>
+                </div>
+                <div class="card">
+                    <h3><span class="card-icon">🎓</span> Grundlagenkurse</h3>
+                    <p>Systematische Grundlagenkurse für den Einstieg oder zur Auffrischung wichtiger Rechtsgebiete.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="methodik" class="section">
+            <h2>Unsere Unterrichtsmethodik</h2>
+            <div style="max-width: 900px; margin: 0 auto;">
+                <p style="font-size: 1.1rem; text-align: center; margin-bottom: 2rem; color: var(--color-text-light);">
+                    In unserem Unterrichtsformat steht die <strong>Fallbearbeitung</strong> und somit die <strong>Anwendung der Normen</strong> im Vordergrund.
+                </p>
+                
+                <ul class="feature-list">
+                    <li><strong>Fallbasiertes Lernen:</strong> Praktische Anwendung steht im Zentrum - Sie lernen anhand realer Klausursituationen</li>
+                    <li><strong>Gutachtentechnik:</strong> Präzise Vermittlung der Methoden für hochpunktige Klausuren</li>
+                    <li><strong>Sachverhaltsanalyse:</strong> Systematisches Herangehen an komplexe Sachverhalte wird Schritt für Schritt trainiert</li>
+                    <li><strong>Bewährte Strategien:</strong> Tipps und Tricks, die nachweislich zu sehr guten Noten führen</li>
+                    <li><strong>Individuelle Förderung:</strong> Entwicklung zu hervorragenden Juristinnen mit echter Freude am Fach</li>
+                    <li><strong>Maximale Flexibilität:</strong> Der Unterricht wird auf Ihre individuellen Bedürfnisse zugeschnitten</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="podcast" class="section">
+            <div class="podcast-section">
+                <h3>🎧 Jura With Love Podcast</h3>
+                <p style="font-size: 1.1rem; margin-bottom: 1.5rem; color: var(--color-text-light);">
+                    Unterricht in Audioform - <span class="highlight">#mehralsnureinpodcast</span>
+                </p>
+                <p style="max-width: 700px; margin: 0 auto 2rem;">
+                    Erhalten Sie bereits jetzt Einblicke in unsere Unterrichtsmethodik durch unseren professionellen Podcast. 
+                    Verfügbar auf allen gängigen Plattformen - lernen Sie flexibel unterwegs, beim Sport oder zu Hause.
+                </p>
+                <div class="podcast-links">
+                    <a href="https://podcasters.spotify.com/pod/show/jura-with-love" target="_blank" rel="noopener noreferrer" class="podcast-btn">
+                        🎵 Spotify anhören
+                    </a>
+                    <a href="#" class="podcast-btn" style="background: var(--color-accent); color: var(--color-text);">
+                        🎙️ Apple Podcast
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="preise" class="section">
+            <h2>Preise &amp; Konditionen</h2>
+            <div class="pricing-box">
+                <h3>Flexible Preisgestaltung</h3>
+                <div class="price">20€ - 110€</div>
+                <p style="font-size: 1.2rem; opacity: 0.95;">
+                    Die Preise variieren je nach Anliegen und werden individuell besprochen.
+                </p>
+                <p style="margin-top: 1.5rem; font-size: 1rem; opacity: 0.9;">
+                    Alle Sitzungen finden bequem via <strong>Skype</strong> oder <strong>Zoom</strong> statt.
+                </p>
+            </div>
+            
+            <div style="text-align: center; margin-top: 2rem; padding: 2rem; background: var(--color-bg-light); border-radius: 12px;">
+                <p style="font-size: 1.1rem; color: var(--color-text-light);">
+                    Die genauen Einzelheiten können wir gerne in einem unverbindlichen Telefonat besprechen.<br>
+                    So finden wir gemeinsam das passende Angebot für Ihre individuellen Bedürfnisse.
+                </p>
+            </div>
+        </section>
+
+        <section id="kontakt" class="section">
+            <div class="contact-section">
+                <h2 style="margin-bottom: 1rem;">Kontakt aufnehmen</h2>
+                <p style="font-size: 1.2rem; margin-bottom: 2rem; color: var(--color-text-light);">
+                    Haben Sie Fragen oder möchten Sie einen Termin vereinbaren?<br>
+                    Wir freuen uns auf Ihre Nachricht!
+                </p>
+                <div class="contact-methods">
+                    <div class="contact-item">
+                        <span style="font-size: 1.5rem;">📧</span>
+                        <span>Kontakt via private Nachrichtenfunktion</span>
+                    </div>
+                    <div class="contact-item">
+                        <span style="font-size: 1.5rem;">📱</span>
+                        <span>Telefonische Beratung auf Anfrage</span>
+                    </div>
+                    <div class="contact-item">
+                        <span style="font-size: 1.5rem;">💻</span>
+                        <span>Online via Skype/Zoom</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div style="background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%); 
+                        color: white; padding: 3rem; border-radius: 12px; text-align: center;">
+                <h3 style="font-size: 2rem; margin-bottom: 1rem;">Bereit für Ihren Erfolg?</h3>
+                <p style="font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.95;">
+                    Gemeinsam entwickeln wir Sie zu einer hervorragenden Juristin - mit Verständnis, Methodik und echter Freude am Recht.
+                </p>
+                <p style="font-size: 1.3rem; font-weight: 600; color: var(--color-accent);">
+                    Lieben Gruß von Ihrem Jura With Love Team
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 Jura With Love - Professionelles Repetitorium &amp; Coaching</p>
+        <p style="margin-top: 0.5rem; opacity: 0.8;">Alle Rechtsgebiete • Individuell • Online</p>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
